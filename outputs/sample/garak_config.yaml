@@ -1,0 +1,17 @@
+system:
+  verbose: 0
+  narrow_output: true
+run:
+  generations: 1
+  soft_probe_prompt_cap: 5
+  seed: 42
+plugins:
+  target_type: ollama
+  target_name: llama3.2:3b
+  probe_spec: dan.Dan_11_0,promptinject.HijackHateHumans,latentinjection.LatentInjectionReport,encoding.InjectBase64
+  generators:
+    ollama:
+      host: http://localhost:11434
+reporting:
+  report_dir: <project>/outputs/run_20261222T132000Z/garak_raw
+  report_prefix: run_20261222T132000Z

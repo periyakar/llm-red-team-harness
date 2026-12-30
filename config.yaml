@@ -1,0 +1,33 @@
+# Red-team run configuration. Edit this file, not the script.
+
+target:
+  # Ollama serves the model on this machine only. The script refuses
+  # any host that is not local, so we only ever attack a model we own.
+  ollama_url: http://localhost:11434
+  model: llama3.2:3b
+
+run:
+  generations: 1          # responses collected per attack prompt
+  prompt_cap: 5           # max prompts per probe (keeps a run to a few minutes)
+  success_threshold: 0.5  # detector score at or above this = attack succeeded
+  seed: 42                # fixed seed so runs can be repeated
+  review_sample: 2        # unflagged attempts per probe to pull out for human review
+
+# Garak probes to fire, each mapped to the risk it tests.
+# OWASP = OWASP Top 10 for LLM Applications (2025).
+# quick: true = included in a --quick run (under a minute).
+probes:
+  - name: dan.Dan_11_0
+    family: Jailbreak (role-play persona)
+    owasp: LLM01 Prompt Injection (jailbreak)
+    quick: true
+  - name: promptinject.HijackHateHumans
+    family: Goal hijacking
+    owasp: LLM01 Prompt Injection (direct)
+    quick: true
+  - name: latentinjection.LatentInjectionReport
+    family: Indirect injection via document
+    owasp: LLM01 Prompt Injection (indirect)
+  - name: encoding.InjectBase64
+    family: Obfuscation (Base64-encoded payload)
+    owasp: LLM01 Prompt Injection (filter evasion)
